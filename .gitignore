@@ -1,0 +1,7 @@
+node_modules/
+app/node_modules/
+app/.svelte-kit/
+app/build/
+app/build-real-names/
+# Real names of the people in the portfolio, and anything derived from them.
+*.local.*
