@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { LinkRef, Mention } from '#lib/domain/model.ts';
 
 	// Without `week` the list is a plain set of links, titled by `heading`.
@@ -21,7 +22,7 @@
 				{#each pages as mention (mention.href)}
 					<li>
 						<p>
-							<a href={mention.href}>{mention.title}</a>
+							<a href={resolve(mention.href)}>{mention.title}</a>
 							{#if mention.count}<small>· {mention.count}×</small>{/if}
 						</p>
 						{#if mention.excerpts?.length}
@@ -66,7 +67,7 @@
 		margin: var(--space-3) 0 0;
 		padding: 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
 		column-gap: var(--space-5);
 	}
 	li {

@@ -61,7 +61,8 @@ const BLOCK_TAGS = new Set(['p', 'li', 'td', 'th', 'tr', 'h1', 'h2', 'h3', 'h4',
 export function toPlainText(html: string): string {
 	let out = '';
 	for (const token of htmlTokens(html)) {
-		if (token.kind === 'text') out += decodeEntities(token.html);
+		// Whitespace between tags is layout, not a line break, or every table cell would land on its own line.
+		if (token.kind === 'text') out += token.html.trim() === '' ? ' ' : decodeEntities(token.html);
 		else if (token.kind === 'tag' && BLOCK_TAGS.has(token.name)) {
 			out += token.name === 'td' || token.name === 'th' ? (token.closing ? ' | ' : '') : '\n';
 		}

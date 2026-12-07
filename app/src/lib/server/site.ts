@@ -1,4 +1,5 @@
 import { dev } from '$app/env';
+import { resolve } from '$app/paths';
 import { selectPageView } from '../content/page-view.ts';
 import { selectSearchIndex } from '../content/search-index.ts';
 import { ContentBuildError } from '../domain/errors.ts';
@@ -22,7 +23,23 @@ export function getSite(): Site {
 }
 
 export function getPageView(slug: string): PageView | null {
-	return selectPageView(getSite(), slug);
+	const view = selectPageView(getSite(), slug);
+	if (!view) return null;
+	return {
+		...view,
+		intro: { ...view.intro, html: withBasePath(view.intro.html) },
+		versions: view.versions.map((version) => ({ ...version, html: withBasePath(version.html) }))
+	};
+}
+
+const ROOT_RELATIVE_URL = /\b(href|src)="(\/(?!\/)[^"]*)"/g;
+
+/**
+ * The content pipeline writes root-relative links and compares them with slugs, so the base path is
+ * added to page HTML on the way out instead of being stored in it.
+ */
+function withBasePath(html: string): string {
+	return html.replace(ROOT_RELATIVE_URL, (_, attribute: string, url: string) => `${attribute}="${resolve(url)}"`);
 }
 
 export function getSearchIndex(): SearchEntry[] {

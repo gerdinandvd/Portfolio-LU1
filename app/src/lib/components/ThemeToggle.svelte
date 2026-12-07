@@ -49,8 +49,6 @@
 <style>
 	.theme-button {
 		white-space: nowrap;
-		/* A minimum width so the header does not shift when the state changes after mount. */
-		min-width: 10.5rem;
 		justify-content: center;
 	}
 	.theme-icon {
@@ -66,7 +64,6 @@
 	@media (max-width: 400px) {
 		/* Icon-only keeps the header on one row; the label stays for screen readers. */
 		.theme-button {
-			min-width: 0;
 			position: relative;
 		}
 		.theme-icon {

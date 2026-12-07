@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { LinkRef } from '#lib/domain/model.ts';
 
 	let { previous, next }: { previous: LinkRef | null; next: LinkRef | null } = $props();
@@ -6,10 +7,10 @@
 
 <nav class="pager" aria-label="Vorige en volgende">
 	{#if previous}
-		<a class="pager__previous" href={previous.href}><span>Vorige</span>{previous.title}</a>
+		<a class="pager__previous" href={resolve(previous.href)}><span>Vorige</span>{previous.title}</a>
 	{/if}
 	{#if next}
-		<a class="pager__next" href={next.href}><span>Volgende</span>{next.title}</a>
+		<a class="pager__next" href={resolve(next.href)}><span>Volgende</span>{next.title}</a>
 	{/if}
 </nav>
 

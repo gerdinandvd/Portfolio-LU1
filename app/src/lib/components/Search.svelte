@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { MIN_QUERY_LENGTH, SEARCH_INDEX_PATH, search, type IndexedPage } from '#lib/domain/search.ts';
 
 	let query = $state('');
@@ -34,7 +35,7 @@
 	function loadIndex() {
 		if (index || request) return;
 		failed = false;
-		request = fetch(SEARCH_INDEX_PATH)
+		request = fetch(resolve(SEARCH_INDEX_PATH))
 			.then((response) => {
 				if (!response.ok) throw new Error(`search index: HTTP ${response.status}`);
 				return response.json() as Promise<IndexedPage[]>;
@@ -117,7 +118,7 @@
 		<ul id={LIST_ID} class="search__results" bind:this={list} onkeydown={onListKeydown}>
 			{#each hits as hit (hit.href)}
 				<li>
-					<a href={hit.href} onclick={close}>
+					<a href={resolve(hit.href)} onclick={close}>
 						<small>{hit.section}</small>
 						<b>{hit.title}</b>
 						{#if hit.excerpt}<span>{@html hit.excerpt}</span>{/if}

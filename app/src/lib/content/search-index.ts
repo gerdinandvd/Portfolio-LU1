@@ -3,7 +3,7 @@ import type { IndexedPage } from '../domain/search.ts';
 import { findSection, sectionHeading } from '../domain/sections.ts';
 
 const TEMPLATE_PREFIX = '/bijlagen/sjablonen/';
-const FEEDBACK_ROW = /^F-(\d+)/gm;
+const FEEDBACK_ROW = /^F-(\d+)\b/gm;
 
 function sectionLabel(page: Page): string {
 	const section = findSection(page.section);

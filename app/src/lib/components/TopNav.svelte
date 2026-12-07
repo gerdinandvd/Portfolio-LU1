@@ -2,6 +2,7 @@
 	import { untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { afterNavigate } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import type { NavEntry, NavSection, SectionId } from '#lib/domain/model.ts';
 	import { findCurrentSection, isEntryActive, splitSeriesLabels } from '#lib/domain/current-page.ts';
 	import { sectionHeading } from '#lib/domain/sections.ts';
@@ -48,8 +49,10 @@
 	function onDocumentClick(event: MouseEvent) {
 		const target = event.target as Element;
 		const item = target.closest<HTMLElement>('.topnav [data-section]');
-		if (!item) expanded = null;
-		else if (target.closest('a')) suppressed = item.dataset.section as SectionId;
+		if (!item) {
+			// The menu button's own click must not cancel the chapter that opening the menu just unfolded.
+			if (!target.closest('[data-menu-toggle]')) expanded = null;
+		} else if (target.closest('a')) suppressed = item.dataset.section as SectionId;
 	}
 
 	function onDocumentPointerOver(event: PointerEvent) {
@@ -92,11 +95,11 @@
 	<ul class="links">
 		{#each entries as entry (entry.href)}
 			<li>
-				<a href={entry.href} aria-current={isEntryActive(entry, currentSlug) ? 'page' : undefined}>{entry.title}</a>
+				<a href={resolve(entry.href)} aria-current={isEntryActive(entry, currentSlug) ? 'page' : undefined}>{entry.title}</a>
 				{#if entry.series}
 					<span class="chips">
 						{#each seriesItems(entry) as item (item.href)}
-							<a href={item.href} aria-current={item.href === currentSlug ? 'page' : undefined}>{item.label}</a>
+							<a href={resolve(item.href)} aria-current={item.href === currentSlug ? 'page' : undefined}>{item.label}</a>
 						{/each}
 					</span>
 				{/if}
@@ -251,7 +254,7 @@ onclick={(event) => toggle(section.id, event)}
 			position: static;
 		}
 		.item.wide > .panel {
-			right: calc(max(0px, (100% - 84rem) / 2) + var(--gutter-inline));
+			right: calc(max(0px, (100% - 84rem) / 2) + 16px);
 		}
 		.panel {
 			display: block;

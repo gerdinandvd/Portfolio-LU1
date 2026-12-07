@@ -3,6 +3,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import TopNav from '#lib/components/TopNav.svelte';
 	import SubNav from '#lib/components/SubNav.svelte';
 	import SectionIcon from '#lib/components/SectionIcon.svelte';
@@ -31,7 +32,10 @@
 		return decoded.replace(/\.html$/, '').replace(/(.)\/$/, '$1') || '/';
 	}
 
-	const currentSlug = $derived(slugFromPath(page.url.pathname));
+	// Slugs do not include the base path the site may be served under.
+	const home = resolve('/[...slug]', { slug: '' });
+	const basePath = home.slice(0, -1);
+	const currentSlug = $derived(slugFromPath(page.url.pathname.slice(basePath.length)));
 
 	function closeMenu() {
 		menuOpen = false;
@@ -76,7 +80,7 @@
 				bind:this={menuButton}
 				onclick={() => (menuOpen = !menuOpen)}>{menuOpen ? 'Sluiten' : 'Inhoud'}</button
 			>
-		<a class="brand" href="/" title="Naar de leeswijzer"
+		<a class="brand" href={home} title="Naar de leeswijzer"
 			><span class="brand__logo"><SectionIcon id="home" size={16} /></span>Portfolio LU1</a
 		>
 			<Search />

@@ -23,6 +23,7 @@
 	--space-7: 3rem;
 	--radius: 6px;
 	--subnav-height: 2.9rem;
+	--subnav-offset: var(--subnav-height);
 	--measure: 42rem;
 	--gutter-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
 	--shadow-pop: 0 18px 36px -16px rgb(16 24 40 / 0.3);
@@ -68,7 +69,13 @@
 	box-sizing: border-box;
 }
 html {
-	scroll-padding-top: calc(var(--subnav-height) + 8px);
+	scroll-padding-top: calc(var(--subnav-offset) + 8px);
+}
+/* On narrow screens a series gets its own row, so the sticky bar is twice as tall. */
+@media (max-width: 640px) {
+	:root:has(.subnav .series) {
+		--subnav-offset: calc(2 * var(--subnav-height));
+	}
 }
 html,
 body {

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { NavSection } from '#lib/domain/model.ts';
 	import { findCurrentSection, isEntryActive, shortTitle, splitSeriesLabels } from '#lib/domain/current-page.ts';
 	import { sectionHeading } from '#lib/domain/sections.ts';
@@ -53,8 +54,8 @@
 	// The scrollbar is hidden, so a fade at the edge is the only sign that more is out of view.
 	function fadeEdges(node: HTMLElement) {
 		function update() {
-			node.dataset.fadeStart = String(node.scrollLeft > 1);
-			node.dataset.fadeEnd = String(node.scrollLeft + node.clientWidth < node.scrollWidth - 1);
+			node.style.setProperty('--fade-start', node.scrollLeft > 1 ? '1.5rem' : '0px');
+			node.style.setProperty('--fade-end', node.scrollLeft + node.clientWidth < node.scrollWidth - 1 ? '1.5rem' : '0px');
 		}
 		update();
 		node.addEventListener('scroll', update, { passive: true });
@@ -75,14 +76,14 @@
 					<SectionIcon id={section.id} size={18} /><span class="title__text">{sectionHeading(section)}</span>
 				</span>
 				{#each links as link (link.href)}
-					<a href={link.href} aria-current={link.active ? 'page' : undefined}>{link.title}</a>
+					<a href={resolve(link.href)} aria-current={link.active ? 'page' : undefined}>{link.title}</a>
 				{/each}
 			</div>
 			{#if series}
 				<div class="series" role="group" aria-label={series.name} {@attach fadeEdges} {@attach (node) => revealCurrent(node, currentSlug)}>
 					{#if series.prefix}<span class="series__prefix">{series.prefix}</span>{/if}
 					{#each series.items as item (item.href)}
-						<a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
+						<a href={resolve(item.href)} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
 					{/each}
 				</div>
 			{/if}
@@ -116,17 +117,13 @@
 		gap: 2px;
 		overflow-x: auto;
 		scrollbar-width: none;
-		--fade-start: 0px;
-		--fade-end: 0px;
-		mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
-	}
-	.scroller[data-fade-start='true'],
-	.series[data-fade-start='true'] {
-		--fade-start: 1.5rem;
-	}
-	.scroller[data-fade-end='true'],
-	.series[data-fade-end='true'] {
-		--fade-end: 1.5rem;
+		mask-image: linear-gradient(
+			to right,
+			transparent,
+			#000 var(--fade-start, 0px),
+			#000 calc(100% - var(--fade-end, 0px)),
+			transparent
+		);
 	}
 	.scroller {
 		flex: 1 1 auto;
@@ -241,6 +238,7 @@
 			height: auto;
 		}
 		.scroller {
+			flex-basis: 0;
 			height: var(--subnav-height);
 		}
 		.series {

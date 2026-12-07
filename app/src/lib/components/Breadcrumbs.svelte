@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { Breadcrumb } from '#lib/domain/model.ts';
 
 	let { breadcrumbs }: { breadcrumbs: Breadcrumb[] } = $props();
@@ -7,7 +8,7 @@
 <nav class="breadcrumbs" aria-label="Broodkruimel">
 	{#each breadcrumbs as crumb, i (i)}
 		{#if i > 0}<span aria-hidden="true">›</span>{/if}
-		{#if crumb.href}<a href={crumb.href}>{crumb.label}</a>{:else}<span>{crumb.label}</span>{/if}
+		{#if crumb.href}<a href={resolve(crumb.href)}>{crumb.label}</a>{:else}<span>{crumb.label}</span>{/if}
 	{/each}
 </nav>
 

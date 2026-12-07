@@ -75,6 +75,9 @@
 			{#if view.mentions}
 				<Mentions week={view.mentions.week} pages={view.mentions.pages} />
 			{/if}
+			{#if view.usedIn}
+				<Mentions heading="Gebruikt in" pages={view.usedIn} />
+			{/if}
 
 			<Pager previous={view.previous} next={view.next} />
 		</article>
@@ -134,7 +137,7 @@
 		margin-top: 1.6em;
 	}
 	.prose :global(:is(h1, h2, h3, h4, h5, h6, tr)) {
-		scroll-margin-top: calc(var(--subnav-height) + var(--space-5));
+		scroll-margin-top: calc(var(--subnav-offset) + var(--space-5));
 	}
 	.prose :global(:is(ul, ol)) {
 		padding-left: 1.3rem;
@@ -298,10 +301,10 @@
 
 	.toc {
 		position: sticky;
-		top: calc(var(--subnav-height) + var(--space-5));
+		top: calc(var(--subnav-offset) + var(--space-5));
 		font-family: var(--font-ui);
 		font-size: 0.85rem;
-		max-height: calc(100vh - var(--subnav-height) - var(--space-6));
+		max-height: calc(100vh - var(--subnav-offset) - var(--space-6));
 		overflow: auto;
 	}
 	.toc p {
